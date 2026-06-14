@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Калейдоскоп IT-профессий | Три девушки-разработчицы</title>
+    <!-- Подключаем шрифт для эстетики -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (бесплатные иконки) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fef9f0; /* тёплый светлый фон */
+            color: #2d2b2a;
+            scroll-behavior: smooth;
+        }
+
+        /* Хедер с логотипом и меню */
+        .header {
+            background: #ffffffdd;
+            backdrop-filter: blur(12px);
+            background: rgba(255, 248, 235, 0.96);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0.8rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #ffe0b5;
+        }
+
+        /* Левая часть — логотип + крыска */
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 1.3rem;
+            background: #fff2e3;
+            padding: 8px 18px;
+            border-radius: 60px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .rat-emoji {
+            font-size: 2.3rem;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+            transition: transform 0.2s ease;
+        }
+        .logo-area:hover .rat-emoji {
+            transform: rotate(5deg) scale(1.02);
+        }
+        .logo-text {
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #b45f2b, #e28a3e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* Навигация */
+        .nav-menu {
+            display: flex;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+        }
+        .nav-link {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            padding: 0.5rem 0.2rem;
+            color: #5e3a22;
+            transition: all 0.2s;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link:hover {
+            color: #c96f2e;
+            border-bottom-color: #e29b5e;
+        }
+        /* активный пункт меню */
+        .nav-link.active {
+            color: #bc5f1e;
+            border-bottom-color: #e07c2c;
+            background: #fff0e2;
+            padding: 0.5rem 0.8rem;
+            border-radius: 30px;
+            border-bottom: none;
+        }
+
+        /* Основные секции */
+        section {
+            padding: 3rem 6%;
+            max-width: 1300px;
+            margin: 0 auto;
+            transition: all 0.2s;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(120deg, #bb6b2e, #e09d5e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: #e2a06b;
+            border-radius: 3px;
+        }
+
+        /* Карточки общих блоков с тенью и подсветкой при наведении */
+        .card-hover {
+            transition: all 0.25s ease-in-out;
+            border-radius: 28px;
+            background: white;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.03);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 30px -12px rgba(0, 0, 0, 0.2);
+            background: #fffdf9;
+            transition: all 0.2s;
+        }
+
+        /* Блок "О нас" — фото + имена */
+        .about-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .team-card {
+            flex: 1;
+            min-width: 250px;
+            background: white;
+            border-radius: 32px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.25s;
+            cursor: default;
+        }
+        .photo-place {
+            width: 140px;
+            height: 140px;
+            background: #f6e2d0;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 3px solid #ffd8b5;
+            transition: 0.2s;
+        }
+        .photo-input {
+            display: none;
+        }
+        .photo-label {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 2.5rem;
+            color: #b6844e;
+            background: #fff0e2;
+            border-radius: 50%;
+            transition: 0.1s;
+        }
+        .photo-label i {
+            font-size: 2.6rem;
+        }
+        .team-photo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: none;
+        }
+        .team-name {
+            font-size: 1.55rem;
+            font-weight: 700;
+            margin: 0.5rem 0 0.3rem;
+            color: #583c24;
+        }
+        .team-bio {
+            color: #6b4c31;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        /* Профессии — вертикальные блоки */
+        .professions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2.2rem;
+        }
+        .prof-item {
+            display: flex;
+            flex-wrap: wrap;
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            transition: all 0.25s;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+            cursor: default;
+        }
+        .prof-item:hover {
+            transform: translateX(8px) scale(1.01);
+            background: #fffbf5;
+            box-shadow: 0 20px 30px -12px rgba(156, 89, 29, 0.2);
+        }
+        .prof-img {
+            flex: 0 0 180px;
+            background: #f7e5d6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .prof-img img {
+            width: 100%;
+            max-width: 140px;
+            border-radius: 28px;
+            object-fit: contain;
+            transition: 0.2s;
+        }
+        .prof-info {
+            flex: 1;
+            padding: 1.5rem 2rem;
+        }
+        .prof-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #a4551e;
+            margin-bottom: 0.5rem;
+        }
+        .prof-desc {
+            color: #4a3727;
+            line-height: 1.45;
+        }
+        hr {
+            margin: 0.5rem 0;
+            border: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #f3cfaa, transparent);
+        }
+
+        /* команда */
+        .team-story {
+            background: #ffffffdb;
+            border-radius: 40px;
+            padding: 2rem;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            border-left: 8px solid #f2b279;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        /* контакты */
+        .contacts-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: space-around;
+            background: white;
+            border-radius: 40px;
+            padding: 2rem;
+        }
+        .contact-card {
+            text-align: center;
+            background: #fff7ef;
+            padding: 1.2rem 1.8rem;
+            border-radius: 60px;
+            min-width: 180px;
+        }
+        .contact-card i {
+            font-size: 2rem;
+            color: #c3722c;
+            margin-bottom: 8px;
+        }
+
+        /* футер */
+        .footer {
+            background: #2b241e;
+            color: #e7cfb6;
+            text-align: center;
+            padding: 1.8rem;
+            font-size: 0.9rem;
+            border-top: 1px solid #ffd7af;
+        }
+        .signature {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            font-weight: 400;
+            color: #f6cf9c;
+        }
+        .fun-note {
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+            font-size: 0.95rem;
+        }
+        @media (max-width: 780px) {
+            .header {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .prof-img {
+                flex: 0 0 100%;
+                text-align: center;
+                padding: 1rem;
+            }
+            .prof-info {
+                padding: 1rem;
+            }
+            section {
+                padding: 2rem 5%;
+            }
+            .nav-menu {
+                gap: 1rem;
+                justify-content: center;
+            }
+        }
+        button, .photo-label {
+            background: none;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo-area">
+        <span class="rat-emoji">🐭☕</span> 
+        <span class="logo-text">IT-Калейдоскоп</span>
+    </div>
+    <nav class="nav-menu">
+        <a href="#about" class="nav-link" data-nav="about">О нас</a>
+        <a href="#specialties" class="nav-link" data-nav="specialties">Специальности</a>
+        <a href="#team" class="nav-link" data-nav="team">Команда</a>
+        <a href="#contacts" class="nav-link" data-nav="contacts">Контакты</a>
+    </nav>
+</header>
+
+<main>
+    <!-- СЕКЦИЯ О НАС -->
+<section id="about">
+        <h2 class="section-title">✨ О нас ✨</h2>
+<div class="about-grid">
+    <!-- Виктория Ерофеенко -->
+    <div class="team-card card-hover">
+        <div class="photo-place">
+            <img src="victoria.jpg" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">
+        </div>
+        <div class="team-name">Виктория Ерофеенко</div>
+        <div class="team-bio">
+            🌸 Вика — главный генератор идей и наш тимлид. Именно она предложила идею сайта и придумала оригинальное название. 
+            Вика отвечала за структуру, код и следила, чтобы всё работало как часы. Обожает порядок, утренний кофе и решать сложные задачи. 
+            Без неё проект бы не состоялся!
+        </div>
+    </div>
+
+    <!-- Ксения Лозовая -->
+    <div class="team-card card-hover">
+        <div class="photo-place">
+            <img src="ksenia.jpg" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">
+        </div>
+        <div class="team-name">Ксения Лозовая</div>
+        <div class="team-bio">
+            🎨 Ксюша — наша волшебница по красоте и удобству. Она продумала дизайн, подобрала цвета, сделала плавные анимации и добавила уют.
+            Ксения отвечала за то, чтобы сайтом было приятно пользоваться и с телефона, и с компьютера. А ещё она придумала того самого крыса с чашкой кофе! ☕
+        </div>
+    </div>
+
+    <!-- Полина Устенко -->
+    <div class="team-card card-hover">
+        <div class="photo-place">
+            <img src="polina.jpg" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">
+        </div>
+        <div class="team-name">Полина Устенко</div>
+        <div class="team-bio">
+            💡 Полина — наш эксперт по контенту и текстам. Она исследовала новые IT-профессии, написала про каждую простым языком и собрала всё в красивые карточки.
+            Полина любит, когда информация понятная и полезная. Благодаря ей посетители сайта узнают много интересного о мире IT и, возможно, найдут работу мечты.
+        </div>
+    </div>
+</div>
+</section>
+    <!-- СПЕЦИАЛЬНОСТИ: 5 новых IT-профессий вертикально -->
+    <section id="specialties">
+        <h2 class="section-title">💡 5 новых IT-профессий 💡</h2>
+        <div class="professions-list">
+            <!-- 1 -->
+            <div class="prof-item">
+                <div class="prof-img"><img src="https://cdn-icons-png.flaticon.com/512/2331/2331966.png" alt="AI инженер"></div>
+                <div class="prof-info"><div class="prof-title">AI Prompt Engineer</div><div class="prof-desc">Специалист по созданию точных запросов для нейросетей. Превращает идеи в эффективные промпты, обучает LLM-модели и помогает бизнесу внедрять генеративный AI. Востребован в разработке чат-ботов и креативных сервисах.</div></div>
+            </div>
+            <!-- 2 -->
+            <div class="prof-item">
+                <div class="prof-img"><img src="https://cdn-icons-png.flaticon.com/512/2503/2503523.png" alt="DevOps инженер"></div>
+                <div class="prof-info"><div class="prof-title">MLOps Engineer</div><div class="prof-desc">Инженер, автоматизирующий пайплайны машинного обучения. Отвечает за развертывание, мониторинг и масштабирование AI-моделей в production. Мост между data science и DevOps, ускоряет внедрение ML-решений.</div></div>
+            </div>
+            <!-- 3 -->
+            <div class="prof-item">
+                <div class="prof-img"><img src="https://cdn-icons-png.flaticon.com/512/10615/10615884.png" alt="кибербезопасность"></div>
+                <div class="prof-info"><div class="prof-title">AppSec Engineer</div><div class="prof-desc">Специалист по безопасности приложений. Анализирует код на уязвимости, внедряет практики защищенной разработки (DevSecOps), проводит пентесты. Защищает пользовательские данные и критическую инфраструктуру.</div></div>
+            </div>
+            <!-- 4 -->
+            <div class="prof-item">
+                <div class="prof-img"><img src="https://cdn-icons-png.flaticon.com/512/1055/1055666.png" alt="AR/VR разработчик"></div>
+                <div class="prof-info"><div class="prof-title">AR/VR Developer</div><div class="prof-desc">Разработчик дополненной и виртуальной реальности. Создаёт интерактивные 3D-миры, обучающие симуляции и иммерсивные приложения. Использует Unity, Unreal Engine, проектирует опыт для метавселенных и промышленного дизайна.</div></div>
+            </div>
+            <!-- 5 -->
+            <div class="prof-item">
+                <div class="prof-img"><img src="https://cdn-icons-png.flaticon.com/512/4248/4248585.png" alt="Data Engineer"></div>
+                <div class="prof-info"><div class="prof-title">Data Engineer (Big Data)</div><div class="prof-desc">Строит и поддерживает инфраструктуру для обработки огромных массивов данных. Создаёт ETL-пайплайны, работает с Hadoop, Spark, обеспечивает доступ к чистым данным для аналитиков и DS-команд. Основа любого data-driven бизнеса.</div></div>
+            </div>
+        </div>
+        <div style="margin-top: 1rem; font-size: 0.85rem; color:#aa7646;">✨ Эти профессии формируют будущее IT-индустрии — попробуй себя в одной из них!</div>
+    </section>
+
+    <!-- КОМАНДА: наш труд и результат -->
+<section id="team">
+    <h2 class="section-title">🎀 Наша команда 🎀</h2>
+    
+    <!-- Блок с фото слева и текстом справа (фото уже вшито) -->
+    <div class="team-container card-hover" style="background: white; border-radius: 40px; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; padding: 1.8rem;">
+        <!-- Левая часть: фото (замените src на ваше фото) -->
+        <div class="team-photo-side" style="flex: 1; min-width: 200px; text-align: center;">
+            <div class="team-photo-place" style="width: 100%; max-width: 280px; margin: 0 auto; border-radius: 32px; overflow: hidden; aspect-ratio: 1 / 1; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                <!-- 👇👇👇 СЮДА ВСТАВЬТЕ ВАШЕ ФОТО 👇👇👇 -->
+                <img src="team.jpg" style="width:100%; height:100%; object-fit:cover;">
+                <!-- Если хотите использовать ссылку из интернета: -->
+                <!-- <img src="https://ваша_ссылка.jpg" alt="Фото команды" style="width:100%; height:100%; object-fit:cover;"> -->
+            </div>
+            <div style="margin-top: 0.8rem; font-size: 0.75rem; color: #b6844e;">📸 Наша дружная команда</div>
+        </div>
+
+        <!-- Правая часть: текст о команде -->
+        <div class="team-text-side" style="flex: 2; min-width: 250px;">
+            <div class="team-story" style="padding: 0;">
+                <p>⭐ <strong>Виктория, Ксения, Полина</strong> — три подруги и талантливые разработчицы, объединившие усилия, чтобы создать «Калейдоскоп IT-профессий». Мы вдохновлялись идеей показать мир IT ярко и душевно. Каждая из нас внесла уникальные идеи: <strong>Вика</strong> руководила процессом и написала основную структуру, <strong>Ксюша</strong> проработала дизайн, анимации и адаптив, <strong>Полина</strong> собрала контент о профессиях. Мы очень старались сделать сайт удобным, тёплым и полезным. Результатом невероятно довольны! 💖 <br><br> 🐭 Наш маленький фирменный крыс с кофе — символ упорства, уюта и любви к деталям.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- забавный факт про имена -->
+    <div style="margin-top: 1.5rem; background: #ffe6d5; border-radius: 60px; padding: 0.8rem 1.5rem; text-align: center;">
+        <i class="fas fa-star-of-life" style="color:#d97a2b;"></i> <strong>Забавный факт о наших именах:</strong> Виктория — «победа», Ксения — «гостеприимная», Полина — «солнечная». Вместе мы — непобедимый, гостеприимный и солнечный триумвират! 🌞🏆
+    </div>
+</section>
+    <!-- КОНТАКТЫ -->
+    <section id="contacts">
+        <h2 class="section-title">📞 Контакты команды 📞</h2>
+        <div class="contacts-info card-hover">
+            <div class="contact-card"><i class="fab fa-telegram"></i><br><strong>@victoria_itkaleid</strong><br>Виктория</div>
+            <div class="contact-card"><i class="fab fa-github"></i><br><strong>ksenia-lozovaya</strong><br>Ксения</div>
+            <div class="contact-card"><i class="fas fa-envelope"></i><br><strong>polina.ustenko@itkaleid.ru</strong><br>Полина</div>
+            <div class="contact-card"><i class="fab fa-discord"></i><br><strong>kaleido_team</strong><br>Общий чат</div>
+        </div>
+        <div style="margin-top: 1.2rem; text-align: center; font-size: 0.9rem;">📧 По всем вопросам и коллаборациям пишите в общий телеграм-канал: @kaleidoscope_it_girls</div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="fun-note">🐭✨ Виктория ✨ Ксения ✨ Полина ✨🐭</div>
+    <div>© 2026 Калейдоскоп IT-профессий | Все права защищены. Создано с теплом и чашечкой кофе.</div>
+    <div class="signature">«Код объединяет, а калейдоскоп вдохновляет»</div>
+</footer>
+
+<script>
+    // --- ПОДСВЕТКА АКТИВНОГО ПУНКТА МЕНЮ ПРИ ПРОКРУТКЕ ---
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function makeActiveOnScroll() {
+        let current = '';
+        const scrollPosition = window.scrollY + 120; // небольшой оффсет
+
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                current = section.getAttribute('id');
+            }
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            const href = link.getAttribute('href').substring(1); // убираем #
+            if (href === current) {
+                link.classList.add('active');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', makeActiveOnScroll);
+    window.addEventListener('load', makeActiveOnScroll);
+
+    // также клик по ссылке плавно скроллит
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetSection = document.getElementById(targetId);
+            if (targetSection) {
+                targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                // обновить активный класс сразу
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            }
+        });
+    });
+
+    // --- ФУНКЦИОНАЛ ЗАГРУЗКИ ФОТО для трёх девушек ---
+    // Создаём универсальную функцию для обработки загрузки фото
+    function setupPhotoUpload(inputId, imgId, labelId) {
+        const input = document.getElementById(inputId);
+        const imgEl = document.getElementById(imgId);
+        const label = document.getElementById(labelId);
+        if (!input || !imgEl || !label) return;
+
+        input.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file && (file.type.startsWith('image/'))) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imgEl.src = e.target.result;
+                    imgEl.style.display = 'block';
+                    // скрыть иконку-камеру внутри label (прячем текст/i), но оставляем label кликабельным
+                    // лучше: прячем иконку внутри label и показываем фото
+                    const iconInside = label.querySelector('i');
+                    if (iconInside) iconInside.style.display = 'none';
+                    label.style.background = 'transparent';
+                    label.style.padding = '0';
+                    imgEl.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                alert('Пожалуйста, выберите изображение (jpg, png)');
+            }
+        });
+    }
+
+    setupPhotoUpload('inputVictoria', 'imgVictoria', 'labelVictoria');
+    setupPhotoUpload('inputKsenia', 'imgKsenia', 'labelKsenia');
+    setupPhotoUpload('inputPolina', 'imgPolina', 'labelPolina');
+
+    // доп стиль: чтобы фото-плейсхолдеры срабатывали корректно
+    // также дефолтно скрыть фото, показывать камеру
+    document.querySelectorAll('.team-photo-img').forEach(img => {
+        img.style.display = 'none';
+    });
+    // если захотят перезагрузить новое фото, повторно обработаем.
+
+    // немного дополнительной эстетики: при наведении на карточки профессий и так уже сделали в css
+    // также активный пункт меню: при загрузке если секция видна, подсветка корректная
+    // в начале, возможно, открыта секция about — сделаем активный класс по умолчанию после load
+    setTimeout(() => {
+        makeActiveOnScroll();
+    }, 100);
+</script>
+</body>
+</html>
